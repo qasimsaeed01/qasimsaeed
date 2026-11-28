@@ -1,11 +1,11 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
-  MapPin, Phone, Mail, Globe,
+  MapPin, Phone, Mail,
   Download, ChevronDown
 } from 'lucide-react';
 import { FaGithub, FaLinkedin, FaTwitter, FaFacebook, FaInstagram } from 'react-icons/fa';
-import { personalData } from '../data/portfolioData';
+import { personalData, handleProfilePhotoError } from '../data/portfolioData';
 
 const titles = personalData.titles;
 
@@ -32,7 +32,6 @@ export default function Hero() {
 
   useEffect(() => {
     const current = titles[titleIndex];
-    let charIndex = typing ? displayed.length : displayed.length;
 
     if (typing) {
       if (displayed.length < current.length) {
@@ -47,8 +46,11 @@ export default function Hero() {
         const t = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 45);
         return () => clearTimeout(t);
       } else {
-        setTitleIndex((titleIndex + 1) % titles.length);
-        setTyping(true);
+        const t = setTimeout(() => {
+          setTitleIndex((titleIndex + 1) % titles.length);
+          setTyping(true);
+        }, 200);
+        return () => clearTimeout(t);
       }
     }
   }, [displayed, typing, titleIndex]);
@@ -158,7 +160,7 @@ export default function Hero() {
                 transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
                 className="absolute -top-4 -right-4 bg-white rounded-2xl shadow-xl px-4 py-3 z-10 border border-slate-border"
               >
-                <p className="text-2xl font-display font-black text-accent">3+</p>
+                <p className="text-2xl font-display font-black text-accent">{personalData.stats[0].value}</p>
                 <p className="text-xs text-slate-body font-medium">Years Exp.</p>
               </motion.div>
 
@@ -167,7 +169,7 @@ export default function Hero() {
                 transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut', delay: 1 }}
                 className="absolute -bottom-4 -left-4 bg-white rounded-2xl shadow-xl px-4 py-3 z-10 border border-slate-border"
               >
-                <p className="text-2xl font-display font-black text-accent">20+</p>
+                <p className="text-2xl font-display font-black text-accent">{personalData.stats[1].value}</p>
                 <p className="text-xs text-slate-body font-medium">Projects</p>
               </motion.div>
 
@@ -181,16 +183,7 @@ export default function Hero() {
                   animate={{ opacity: imgLoaded ? 1 : 0 }}
                   transition={{ duration: 0.5 }}
                   onLoad={() => setImgLoaded(true)}
-                  onError={(e) => {
-                    const currentSrc = e.target.src;
-                    if (currentSrc.includes('my-photo.jpg')) {
-                      e.target.src = '/my-photo.png';
-                    } else if (currentSrc.includes('/my-photo.png')) {
-                      e.target.src = '/about-photo.png';
-                    } else if (currentSrc.includes('/about-photo.png')) {
-                      e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(personalData.name)}&size=400&background=00A86B&color=fff&bold=true`;
-                    }
-                  }}
+                  onError={(e) => handleProfilePhotoError(e, 400)}
                 />
               </div>
             </div>

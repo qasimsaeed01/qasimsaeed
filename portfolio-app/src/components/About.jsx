@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 import { useInView } from 'framer-motion';
 import { useRef, useState } from 'react';
 import { Download } from 'lucide-react';
-import { personalData } from '../data/portfolioData';
+import { personalData, handleProfilePhotoError } from '../data/portfolioData';
 
 const containerVariants = {
   hidden: {},
@@ -39,7 +39,7 @@ export default function About() {
               {/* Profile image styled as about illustration */}
               <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border border-slate-border bg-slate-100">
                 <motion.img
-                  src={personalData.photo}
+                  src={personalData.aboutPhoto}
                   alt="About me"
                   className="w-full object-cover object-top"
                   style={{ aspectRatio: '4/5' }}
@@ -47,16 +47,7 @@ export default function About() {
                   animate={{ opacity: imgLoaded ? 1 : 0 }}
                   transition={{ duration: 0.5 }}
                   onLoad={() => setImgLoaded(true)}
-                  onError={(e) => {
-                    const currentSrc = e.target.src;
-                    if (currentSrc.includes('my-photo.jpg')) {
-                      e.target.src = '/my-photo.png';
-                    } else if (currentSrc.includes('/my-photo.png')) {
-                      e.target.src = '/about-photo.png';
-                    } else if (currentSrc.includes('/about-photo.png')) {
-                      e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(personalData.name)}&size=500&background=00A86B&color=fff&bold=true`;
-                    }
-                  }}
+                  onError={(e) => handleProfilePhotoError(e, 500)}
                 />
               </div>
 
@@ -68,7 +59,7 @@ export default function About() {
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 bg-accent/10 rounded-xl flex items-center justify-center">
-                    <span className="text-accent text-lg font-black">3+</span>
+                    <span className="text-accent text-lg font-black">{personalData.stats[0].value}</span>
                   </div>
                   <div>
                     <p className="text-xs text-slate-body">Years of</p>
@@ -91,7 +82,7 @@ export default function About() {
               {personalData.bio}
             </motion.p>
             <motion.p variants={itemVariants} className="text-slate-body leading-relaxed mb-8 text-base">
-              I thrive in collaborative environments and am passionate about creating meaningful digital experiences that make a real difference. When I'm not coding, I enjoy exploring new technologies and contributing to open-source projects.
+              I thrive in collaborative environments and am passionate about both full-stack web development and data analytics—transforming complex data into clear visual stories and building meaningful digital experiences that help clients make informed decisions.
             </motion.p>
 
             {/* Stats row */}

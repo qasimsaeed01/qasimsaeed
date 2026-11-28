@@ -2,10 +2,10 @@ import { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { services } from '../data/portfolioData';
 import {
-  Code2, Smartphone, Database, Cloud, ShieldCheck, Headphones
+  Code2, Smartphone, Database, Cloud, ShieldCheck, Headphones, BarChart3
 } from 'lucide-react';
 
-const iconMap = { Code2, Smartphone, Database, Cloud, ShieldCheck, Headphones };
+const iconMap = { Code2, Smartphone, Database, Cloud, ShieldCheck, Headphones, BarChart3 };
 
 const containerVariants = {
   hidden: {},

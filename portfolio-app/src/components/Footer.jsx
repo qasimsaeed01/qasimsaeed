@@ -1,12 +1,7 @@
 import { personalData } from '../data/portfolioData';
 import { FaGithub, FaLinkedin, FaTwitter, FaFacebook, FaInstagram } from 'react-icons/fa';
-import { motion } from 'framer-motion';
 
 export default function Footer() {
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   return (
     <footer className="bg-navy pt-20 pb-10 relative">
       <div className="max-w-7xl mx-auto px-6">
@@ -19,7 +14,7 @@ export default function Footer() {
               <span className="text-accent">/&gt;</span>
             </a>
             <p className="text-slate-400 text-sm leading-relaxed mb-8 max-w-xs">
-              Building beautiful and functional digital experiences. Let's work together to bring your ideas to life.
+              Building beautiful digital experiences and data-driven insights. Let's work together to bring your ideas to life.
             </p>
             <div className="flex items-center gap-4">
               {[

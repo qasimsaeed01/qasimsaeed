@@ -1,15 +1,16 @@
 // Personal data — fill in from CV
 export const personalData = {
   name: "Qasim Saeed",
-  title: "MERN Stack Developer",
-  titles: ["MERN Stack Developer", "Frontend Developer", "React Specialist"],
+  title: "MERN Stack Developer & Data Analyst",
+  titles: ["MERN Stack Developer", "Data Analyst", "Frontend Developer", "React Specialist"],
   greeting: "Hello There!",
-  bio: "Frontend Developer skilled in HTML, CSS, JavaScript, Tailwind CSS, React, Node.js, Express, and MongoDB, focused on creating responsive, user-friendly websites. Collaborated directly with clients to gather requirements, propose solutions, and deliver projects on time.",
+  bio: "MERN Stack Developer & Data Analyst skilled in HTML, CSS, JavaScript, Tailwind CSS, React, Node.js, Express, and MongoDB, as well as data cleaning, analysis, and interactive dashboards using Excel, SQL, Python, and Power BI. Focused on building responsive web applications and turning raw data into clear, actionable insights.",
   email: "qasimsaeed207@gmail.com",
   phone: "+923439632207",
   location: "District Peshawar",
   website: "portfolio-psi-eight-88.vercel.app",
   photo: "/assets/my-photo.jpg",
+  aboutPhoto: "/about-for-work.jpeg",
   cv: "/Qasim_Saeed_Resume.pdf",
   social: {
     facebook: "#",
@@ -21,7 +22,7 @@ export const personalData = {
   stats: [
     { value: "1+", label: "Years Experience" },
     { value: "10+", label: "Projects Done" },
-    { value: "5+", label: "Happy Clients" },
+    { value: "8+", label: "Happy Clients" },
     { value: "2+", label: "Awards Won" },
   ]
 };
@@ -31,6 +32,11 @@ export const services = [
     icon: "Code2",
     title: "Web Development",
     desc: "Building responsive, fast and scalable web applications using modern technologies like React, Node.js and Next.js.",
+  },
+  {
+    icon: "BarChart3",
+    title: "Data Analysis & BI",
+    desc: "Cleaning, analyzing, and visualizing datasets with Excel, SQL, Python, and Power BI to uncover trends and deliver actionable insights.",
   },
   {
     icon: "Smartphone",
@@ -68,6 +74,10 @@ export const skills = [
   { name: "HTML & CSS", percent: 95 },
   { name: "Responsive Design", percent: 90 },
   { name: "Git, GitHub & Vercel", percent: 82 },
+  { name: "Excel & Data Analysis", percent: 88 },
+  { name: "Power BI & Dashboards", percent: 84 },
+  { name: "SQL & Data Querying", percent: 82 },
+  { name: "Python (Pandas & NumPy)", percent: 80 },
 ];
 
 export const education = [
@@ -221,19 +231,33 @@ export const testimonials = [
   {
     name: "Sarah Johnson",
     role: "CEO, TechStart",
-    text: "Hassan delivered an exceptional product. His attention to detail and technical expertise are outstanding. Highly recommended!",
+    text: "Qasim delivered an exceptional product. His attention to detail and technical expertise are outstanding. Highly recommended!",
     avatar: "https://randomuser.me/api/portraits/women/44.jpg",
   },
   {
     name: "Michael Chen",
     role: "Product Manager, InnovateCo",
-    text: "Working with Hassan was a fantastic experience. He understood our requirements perfectly and delivered ahead of schedule.",
+    text: "Working with Qasim was a fantastic experience. He understood our requirements perfectly and delivered ahead of schedule.",
     avatar: "https://randomuser.me/api/portraits/men/32.jpg",
   },
   {
     name: "Emily Davis",
     role: "Founder, DigitalFlow",
-    text: "Incredible work! The website Hassan built for us increased our conversion rate by 60%. A true professional.",
+    text: "Incredible work! The website Qasim built for us increased our conversion rate by 60%. A true professional.",
     avatar: "https://randomuser.me/api/portraits/women/65.jpg",
   },
 ];
+
+/**
+ * Fall back through local backup profile photos before generating an avatar.
+ */
+export function handleProfilePhotoError(e, avatarSize = 400) {
+  const currentSrc = e.target.src;
+  if (currentSrc.includes('about-for-work.jpeg')) {
+    e.target.src = '/assets/my-photo.jpg';
+  } else if (currentSrc.includes('my-photo.jpg')) {
+    e.target.src = '/my-photo.png';
+  } else if (currentSrc.includes('/my-photo.png')) {
+    e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(personalData.name)}&size=${avatarSize}&background=00A86B&color=fff&bold=true`;
+  }
+}

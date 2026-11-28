@@ -1,4 +1,10 @@
 {
+  "scripts": {
+    "dev": "npm --prefix portfolio-app run dev",
+    "build": "npm --prefix portfolio-app run build",
+    "lint": "npm --prefix portfolio-app run lint",
+    "preview": "npm --prefix portfolio-app run preview"
+  },
   "dependencies": {
     "pdf-parse": "^2.4.5"
   }
